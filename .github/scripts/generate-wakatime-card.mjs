@@ -3,9 +3,9 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const STATS_API_URL =
-  "https://wakatime.com/api/v1/users/current/stats/all_time";
+  "https://api.wakatime.com/api/v1/users/current/stats/all_time";
 const LIFETIME_API_URL =
-  "https://wakatime.com/api/v1/users/current/all_time_since_today";
+  "https://api.wakatime.com/api/v1/users/current/all_time_since_today";
 const MAX_ATTEMPTS = 5;
 const RETRY_DELAY_MS = 10_000;
 const CARD_WIDTH = 495;
@@ -170,8 +170,8 @@ async function parseJsonResponse(response) {
   }
 }
 
-async function fetchStats(apiKey) {
-  const authorization = `Basic ${Buffer.from(apiKey, "utf8").toString("base64")}`;
+async function fetchStats(accessToken) {
+  const authorization = `Bearer ${accessToken}`;
   const requestOptions = {
     headers: {
       Accept: "application/json",
@@ -188,12 +188,14 @@ async function fetchStats(apiKey) {
         fetch(STATS_API_URL, requestOptions),
         fetch(LIFETIME_API_URL, requestOptions),
       ]);
-      const failedResponse = [statsResponse, lifetimeResponse].find(
-        (response) => response.status !== 200 && response.status !== 202,
-      );
+      const failedRequest = [
+        ["stats/all_time", statsResponse],
+        ["all_time_since_today", lifetimeResponse],
+      ].find(([, response]) => response.status !== 200 && response.status !== 202);
 
-      if (failedResponse) {
-        lastFailure = `WakaTime API request failed with HTTP ${failedResponse.status}.`;
+      if (failedRequest) {
+        const [endpoint, failedResponse] = failedRequest;
+        lastFailure = `WakaTime API ${endpoint} failed with HTTP ${failedResponse.status}.`;
 
         if (failedResponse.status < 500 && failedResponse.status !== 429) {
           throw new Error(lastFailure);
@@ -345,15 +347,15 @@ ${renderLanguageItems(languages)}
 }
 
 async function main() {
-  const apiKey = process.env.WAKATIME_API_KEY?.trim();
+  const accessToken = process.env.WAKATIME_API_KEY?.trim();
 
-  if (!apiKey) {
+  if (!accessToken) {
     throw new Error(
-      "WAKATIME_API_KEY is required to generate the authenticated WakaTime card.",
+      "WAKATIME_API_KEY must contain a personal WakaTime OAuth access token with read_stats.",
     );
   }
 
-  const stats = await fetchStats(apiKey);
+  const stats = await fetchStats(accessToken);
   const svg = renderCard(stats);
 
   await mkdir(dirname(OUTPUT_PATH), { recursive: true });
