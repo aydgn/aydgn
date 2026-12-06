@@ -36,9 +36,15 @@ jobs:
           fail_on_error: true
 
       - name: Generate WakaTime card
+        id: wakatime
+        continue-on-error: true
         env:
           WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
         run: node .github/scripts/generate-wakatime-card.mjs
+
+      - name: Warn when WakaTime card is unchanged
+        if: steps.wakatime.outcome == 'failure'
+        run: echo '::warning::WakaTime card refresh failed; keeping the last generated SVG. Check the WakaTime read token.'
 
       - name: Refresh README card cache
         run: |
