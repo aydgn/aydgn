@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg width="495" height="195" viewBox="0 0 495 195" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="titleId descId">
   <title id="titleId">WakaTime Stats</title>
-  <desc id="descId">All-time aggregate coding time: 7,152 hrs 4 mins. Top languages: JavaScript 8.18%, HTML 7.65%, Markdown 5.28%, SCSS 3.75%, Astro 2.11%, JSON 2.02%.</desc>
+  <desc id="descId">All-time aggregate coding time: 7,161 hrs 2 mins. Top languages: JavaScript 8.17%, HTML 7.64%, Markdown 5.29%, SCSS 3.75%, Astro 2.10%, JSON 2.02%.</desc>
   <style>
     .card { fill: #fffefe; stroke: #e4e2e2; }
     .title { fill: #2f80ed; font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif; }
@@ -17,14 +17,14 @@
   </style>
   <rect class="card" x="0.5" y="0.5" width="494" height="194" rx="4.5" />
   <text x="25" y="32" class="title">WakaTime Stats</text>
-  <text x="25" y="52" class="subtitle">All time · 7,152 hrs 4 mins</text>
+  <text x="25" y="52" class="subtitle">All time · 7,161 hrs 2 mins</text>
   <g clip-path="url(#language-bar-clip)" data-testid="lang-progress">
-    <rect x="25.00" y="72" width="125.56" height="8" fill="#f1e05a" />
-    <rect x="150.56" y="72" width="117.43" height="8" fill="#e34c26" />
-    <rect x="267.99" y="72" width="81.05" height="8" fill="#083fa1" />
-    <rect x="349.04" y="72" width="57.56" height="8" fill="#c6538c" />
-    <rect x="406.60" y="72" width="32.39" height="8" fill="#8b949e" />
-    <rect x="438.99" y="72" width="31.01" height="8" fill="#292929" />
+    <rect x="25.00" y="72" width="125.50" height="8" fill="#f1e05a" />
+    <rect x="150.50" y="72" width="117.36" height="8" fill="#e34c26" />
+    <rect x="267.85" y="72" width="81.26" height="8" fill="#083fa1" />
+    <rect x="349.11" y="72" width="57.60" height="8" fill="#c6538c" />
+    <rect x="406.71" y="72" width="32.26" height="8" fill="#8b949e" />
+    <rect x="438.97" y="72" width="31.03" height="8" fill="#292929" />
   </g>
   <clipPath id="language-bar-clip">
     <rect x="25" y="72" width="445" height="8" rx="4" />
@@ -32,17 +32,17 @@
     <g data-testid="lang-item">
       <circle cx="30" cy="109" r="5" fill="#f1e05a" />
       <text data-testid="lang-name" x="40" y="113" class="lang-name">JavaScript</text>
-      <text x="235" y="113" text-anchor="end" class="lang-value">8.18%</text>
+      <text x="235" y="113" text-anchor="end" class="lang-value">8.17%</text>
     </g>
     <g data-testid="lang-item">
       <circle cx="30" cy="134" r="5" fill="#e34c26" />
       <text data-testid="lang-name" x="40" y="138" class="lang-name">HTML</text>
-      <text x="235" y="138" text-anchor="end" class="lang-value">7.65%</text>
+      <text x="235" y="138" text-anchor="end" class="lang-value">7.64%</text>
     </g>
     <g data-testid="lang-item">
       <circle cx="30" cy="159" r="5" fill="#083fa1" />
       <text data-testid="lang-name" x="40" y="163" class="lang-name">Markdown</text>
-      <text x="235" y="163" text-anchor="end" class="lang-value">5.28%</text>
+      <text x="235" y="163" text-anchor="end" class="lang-value">5.29%</text>
     </g>
     <g data-testid="lang-item">
       <circle cx="260" cy="109" r="5" fill="#c6538c" />
@@ -52,7 +52,7 @@
     <g data-testid="lang-item">
       <circle cx="260" cy="134" r="5" fill="#8b949e" />
       <text data-testid="lang-name" x="270" y="138" class="lang-name">Astro</text>
-      <text x="465" y="138" text-anchor="end" class="lang-value">2.11%</text>
+      <text x="465" y="138" text-anchor="end" class="lang-value">2.10%</text>
     </g>
     <g data-testid="lang-item">
       <circle cx="260" cy="159" r="5" fill="#292929" />
